@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positivity excludes zero for all three witnesses. The strict bounds exclude x = n and y = n.",
+      "clause": "power-product-witnesses",
+      "conclusion": "The last conjunct is the source equality k^x times m^y equals c^n with the same bases and exponents.",
+      "definitions": "The predicate kageyA343881Works spells out the source power-product condition as a conjunction on natural numbers.",
+      "dependencies": "The witness predicate uses natural-number order, powers and multiplication from the Mathlib import.",
+      "hypotheses": "The three positivity conditions and both strict upper bounds on x and y are explicit in the Lean predicate.",
+      "nonvacuity": "For n at least 2 and k at least 1, the choice m = k times 2^n admits x = n − 1, y = 1 and c = 2k.",
+      "quantifiers": "For each fixed n, k and m the Lean predicate existentially binds all three positive integers c, x and y.",
+      "scope_and_credit": "This clause comes from the heading of Peter Kagey’s OEIS A343881 entry and supplies the admissibility condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes m = k. Since k is positive, any integer m greater than k is a natural number.",
+      "clause": "least-admissible-integer",
+      "conclusion": "Nat.find returns a witness attaining the minimum and bounds it above by every other admissible m.",
+      "definitions": "The condition k < m ∧ kageyA343881Works p k m combines the source strict cutoff and its positive-witness predicate.",
+      "dependencies": "The minimum uses classical decidability and the least-witness semantics of Mathlib Nat.find on naturals.",
+      "hypotheses": "In the conjecture p is prime, so it meets n ≥ 2. The outer assumption 1 < k implies the heading’s k ≥ 1.",
+      "nonvacuity": "With m = k times 2^p, x = p − 1, y = 1 and c = 2k, the predicate under the minimum has a witness for each eligible p and k.",
+      "quantifiers": "At each eligible prime p and fixed k the existence test ranges over natural numbers m, and Nat.find selects the least admissible one.",
+      "scope_and_credit": "The OEIS A343881 heading defines the table for the broader domain n ≥ 2 and k ≥ 1. The target uses that definition at conjecture inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated occurrences of a prime in the factorization contribute a single factor in the product. The k = 1 case is outside the conjecture.",
+      "clause": "distinct-prime-divisor-product",
+      "conclusion": "The right side multiplies k by the product of the distinct prime divisors, with each prime contributing one factor.",
+      "definitions": "The A064549 hyperlink title in the original conjecture gives the product formula, and k.primeFactors is its finite set of distinct primes.",
+      "dependencies": "Mathlib Nat.primeFactors supplies a finite set of prime divisors and BigOperators supplies the product over that set.",
+      "hypotheses": "The equality target uses k > 1, making the prime divisor set and the outer factor k agree with the positive factorization in the source.",
+      "nonvacuity": "At k = 2 the prime divisor set is {2} and the definition gives 4, an instance in the quantified domain.",
+      "quantifiers": "For each input k the finite product ranges once over each prime natural number q that divides k.",
+      "scope_and_credit": "A064549 supplies the right-hand arithmetic function linked by Kagey in A343881 COMMENTS. The conjecture itself is attributed to Kagey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound N ≤ p includes equality at p = N when N is prime. The outer restriction permits k = 2 and excludes k = 1.",
+      "clause": "eventual-prime-equality",
+      "conclusion": "The target is the positive equality proposition asked in COMMENTS. The cited TrureTuring result supplies the negation of that full proposition.",
+      "definitions": "The left side is the least admissible m at input (p, k), and the right side is k times the distinct-prime-divisor product.",
+      "dependencies": "The target uses Nat.Prime and the two local definitions. The fixed TrureTuring result is cited as prior solution evidence.",
+      "hypotheses": "The conjecture uses k > 1 and prime p at or above the chosen threshold N, preserving both the fixed-k scope and the prime-row context.",
+      "nonvacuity": "Primes occur above every natural threshold. The pinned upstream result invokes Nat.exists_infinite_primes for this same quantifier scope.",
+      "quantifiers": "The target first universally binds k, then chooses N for that k, and then universally binds p subject to primality and N ≤ p.",
+      "scope_and_credit": "Peter Kagey is credited for the second COMMENTS entry and TrureTuring for its full refutation. The date in AUTHOR is the entry credit date.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty admissible set the Lean expression returns zero. In the heading’s domain every admissible m is strictly positive.",
+      "clause": "empty-set-convention",
+      "conclusion": "On these inputs the conditional produces the source minimum because the admissible set has a witness.",
+      "definitions": "The condition uses Nat.find when a witness exists, with zero as the explicitly documented Lean fallback for an empty set.",
+      "dependencies": "The conditional uses classical decidability of existence and the Nat.find branch is justified by the witness it binds.",
+      "hypotheses": "The conjecture restricts to prime p and k > 1, so p ≥ 2 and k ≥ 1 hold.",
+      "nonvacuity": "The heading’s domain has the uniform witness m = k times 2^n, x = n − 1, y = 1 and c = 2k, so this fallback is unused in the conjecture.",
+      "quantifiers": "For each pair (p, k) used in the claim, the conditional checks whether any natural m greater than k has the required witnesses.",
+      "scope_and_credit": "The frozen README describes zero as the Lean representation convention. The OEIS heading defines the least admissible integer on its stated domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84b4ec2e2c936ed885f0b23186a9820e765674e7bc8b48bf4a6ab4fe21412543",
+  "repository": "lean4human/L4H-20261210-141105-F080-kagey-a343881-eventual-power-product-equality",
+  "reviewer_operation": "site-review--FQgEJhjZZK_i9Nur6pYuZe2FbgIVnDIuk7SK-kqqk0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A343881 COMMENTS entry two, its table heading and the A064549 hyperlink supply the complete equality proposition. The frozen manuscript and Lean target preserve the domain, all witness constraints, the attained least admissible integer, the distinct prime divisor product and the threshold quantifiers. The zero fallback is accounted for by admissible witnesses on the table domain. Separate OEIS and archive questions have separate source coordinates.",
+  "source_digest": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c",
+  "target_id": "proposition"
+}

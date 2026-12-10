@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "there are positive integers $c,x,y$ with $x<n$, $y<n$ and $k^x m^y=c^n$",
+      "id": "power-product-witnesses",
+      "lean_fragment": "def kageyA343881Works (n k m : ℕ) : Prop :=\n  ∃ c x y : ℕ, 0 < c ∧ 0 < x ∧ 0 < y ∧ x < n ∧ y < n ∧ k ^ x * m ^ y = c ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $n\\ge 2$ and $k\\ge 1$, let $T(n,k)$ be the least integer $m>k$ for which there are positive integers $c,x,y$ with $x<n$, $y<n$ and $k^x m^y=c^n$.",
+      "id": "least-admissible-integer",
+      "lean_fragment": "if h : ∃ m, k < m ∧ kageyA343881Works p k m then Nat.find h else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{A064549}(k)=k\\prod_{\\substack{q\\mid k\\\\q\\text{ prime}}}q$.",
+      "id": "distinct-prime-divisor-product",
+      "lean_fragment": "def kageyA343881A064549 (k : ℕ) : ℕ :=\n  k * ∏ q ∈ k.primeFactors, q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for each integer $k>1$ there is a threshold $N$ such that $T(p,k)=\\mathrm{A064549}(k)$ for every prime $p\\ge N$?",
+      "id": "eventual-prime-equality",
+      "lean_fragment": "open Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 < k → ∃ N : ℕ, ∀ p : ℕ, p.Prime → N ≤ p →\n    (if h : ∃ m, k < m ∧ kageyA343881Works p k m then Nat.find h else 0) =\n      kageyA343881A064549 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean definition takes the least admissible $m$ and assigns $0$ if the admissible set is empty.",
+      "id": "empty-set-convention",
+      "lean_fragment": "if h : ∃ m, k < m ∧ kageyA343881Works p k m then Nat.find h else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99e6978183154943bcab0d9b9b0acda267f706c1",
+  "reading": {
+    "en": {
+      "contribution": "The target records the eventual equality with $\\mathrm{A064549}(k)$ and its threshold depending on $k$. The fixed TrureTuring declaration refutes this equality at $k=12$.",
+      "credit": "Peter Kagey is credited for the conjecture in OEIS A343881, COMMENTS, second entry. The entry credits him on 2 May 2021. TrureTuring supplies the cited formal refutation.",
+      "motivation": "The conjecture asks whether the factorization of each fixed $k>1$ determines the least admissible $m$ at every sufficiently large prime exponent.",
+      "statement": "For integers $n\\ge 2$ and $k\\ge 1$, let $T(n,k)$ be the least integer $m>k$ for which there are positive integers $c,x,y$ with $x<n$, $y<n$ and $k^x m^y=c^n$. Let $\\mathrm{A064549}(k)=k\\prod_{\\substack{q\\mid k\\\\q\\text{ prime}}}q$.\n\nIs it true that for each integer $k>1$ there is a threshold $N$ such that $T(p,k)=\\mathrm{A064549}(k)$ for every prime $p\\ge N$?",
+      "title": "Kagey’s OEIS A343881 conjecture on eventual power-product minima"
+    },
+    "zh": {
+      "contribution": "目标保留了与 $\\mathrm{A064549}(k)$ 的最终等式，阈值可以依赖于 $k$。所引 TrureTuring 固定声明用 $k=12$ 否证该猜想。",
+      "credit": "原猜想见 Peter Kagey 的 OEIS A343881 条目 COMMENTS 栏第二条。AUTHOR 栏署名日期为 2021 年 5 月 2 日。所引形式化否证由 TrureTuring 提供。",
+      "motivation": "猜想问，对每个固定的 $k>1$，能否用它的素因子分解确定所有充分大的素数指数下满足幂乘积条件的最小 $m$。",
+      "statement": "对整数 $n\\ge 2$ 和 $k\\ge 1$，设 $T(n,k)$ 为满足下列条件的最小整数 $m>k$。存在正整数 $c,x,y$，使得 $x<n$、$y<n$ 且 $k^x m^y=c^n$。记 $\\mathrm{A064549}(k)=k\\prod_{\\substack{q\\mid k\\\\q\\text{ 为素数}}}q$。\n\n对每个整数 $k>1$，是否存在阈值 $N$，使得对所有素数 $p\\ge N$，都有 $T(p,k)=\\mathrm{A064549}(k)$？",
+      "title": "Kagey 的 OEIS A343881 幂乘积最小值最终等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141105-F080-kagey-a343881-eventual-power-product-equality",
+  "review_scope": {
+    "boundary_cases": "The conjecture retains k > 1 and both exponent bounds are strict. The threshold is inclusive, and p is prime throughout.",
+    "correspondence": {
+      "conclusion": "The Lean target is the positive assertion of equality with A064549 for all prime p above each fixed-k threshold.",
+      "correspondence": "The witness condition, attained least value, distinct prime divisor product and quantifier order correspond to the original A343881 equality conjecture.",
+      "definitions": "The Lean witness predicate retains all positivity and upper bounds. Nat.find selects the least admissible integer, and primeFactors supplies the distinct prime divisors.",
+      "hypotheses": "The equality applies for each k > 1 at prime exponents p at or above the threshold for that k. These inputs also satisfy the original table domains.",
+      "reviewer": "site-review--FQgEJhjZZK_i9Nur6pYuZe2FbgIVnDIuk7SK-kqqk0",
+      "scope": "The original eventual-equality conjecture is the full target. The prime-row assertion and the archive follow-ups have their own statements.",
+      "source_statement": "OEIS A343881 COMMENTS entry two gives the eventual equality. The heading defines the minimum, and the A064549 hyperlink title states the prime divisor product."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural powers, prime divisors, finite products and the least-witness operator. The cited fixed declaration provides the refutation.",
+    "domains": "The source integers become naturals on the stated positive domains. The natural threshold ranges over the same eventual-prime conditions.",
+    "nonvacuity": "For all n ≥ 2 and k ≥ 1 the choice m = k times 2^n with c = 2k, x = n − 1 and y = 1 supplies an admissible value. There are primes above every bound.",
+    "preparer": "site-publication-99e6978183154943bcab0d9b9b0acda267f706c1",
+    "reviewer": "site-review--FQgEJhjZZK_i9Nur6pYuZe2FbgIVnDIuk7SK-kqqk0",
+    "source_sha256": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c",
+    "target_digest": "cbba92e384e3ac72dbc454c7207e9d29b6fdf431e80095d2bc9cb39d91160251"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "OEIS A343881, COMMENTS, second entry, beginning “Conjecture: T(p,k)”. The entry heading defines T(n,k).",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey is credited on the OEIS entry. The TrureTuring formalization at 1161e97e2525bf5f234321685d4420c8c52f30a4 refutes the full conjecture at k = 12 in D5.S3.Arith.Factorization.OeisA343881KageyPowerProducts.result.",
+    "revision": "99e6978183154943bcab0d9b9b0acda267f706c1",
+    "sha256": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c"
+  },
+  "source_digest": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c",
+  "sources": {
+    "README.md": {
+      "sha256": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef kageyA343881Works (n k m : ℕ) : Prop :=\n  ∃ c x y : ℕ, 0 < c ∧ 0 < x ∧ 0 < y ∧ x < n ∧ y < n ∧ k ^ x * m ^ y = c ^ n\n\ndef kageyA343881A064549 (k : ℕ) : ℕ :=\n  k * ∏ q ∈ k.primeFactors, q\n\nopen Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 < k → ∃ N : ℕ, ∀ p : ℕ, p.Prime → N ≤ p →\n    (if h : ∃ m, k < m ∧ kageyA343881Works p k m then Nat.find h else 0) =\n      kageyA343881A064549 k\n",
+    "state": "preparing",
+    "target_digest": "cbba92e384e3ac72dbc454c7207e9d29b6fdf431e80095d2bc9cb39d91160251"
+  },
+  "target_id": "proposition"
+}
