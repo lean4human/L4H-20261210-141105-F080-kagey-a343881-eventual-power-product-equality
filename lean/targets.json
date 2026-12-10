@@ -24,6 +24,30 @@
           "value": "若该等式成立，只用 $k$ 及其不同的素因子，就能确定每个固定 $k>1$ 在所有充分大的素数指数下的满足条件的最小 $m$。"
         }
       },
+      "review": {
+        "boundary_cases": "The conjecture retains k > 1 and both exponent bounds are strict. The threshold is inclusive, and p is prime throughout.",
+        "correspondence": {
+          "conclusion": "The Lean target is the positive assertion of equality with A064549 for all prime p above each fixed-k threshold.",
+          "correspondence": "The witness condition, attained least value, distinct prime divisor product and quantifier order correspond to the original A343881 equality conjecture.",
+          "definitions": "The Lean witness predicate retains all positivity and upper bounds. Nat.find selects the least admissible integer, and primeFactors supplies the distinct prime divisors.",
+          "hypotheses": "The equality applies for each k > 1 at prime exponents p at or above the threshold for that k. These inputs also satisfy the original table domains.",
+          "reviewer": "site-review--FQgEJhjZZK_i9Nur6pYuZe2FbgIVnDIuk7SK-kqqk0",
+          "scope": "The original eventual-equality conjecture is the full target. The prime-row assertion and the archive follow-ups have their own statements.",
+          "source_statement": "OEIS A343881 COMMENTS entry two gives the eventual equality. The heading defines the minimum, and the A064549 hyperlink title states the prime divisor product."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural powers, prime divisors, finite products and the least-witness operator. The cited fixed declaration provides the refutation.",
+        "domains": "The source integers become naturals on the stated positive domains. The natural threshold ranges over the same eventual-prime conditions.",
+        "evidence": {
+          "audit_sha256": "10e49f9095257214e4c9dc68888a38ccc9f3c52224c1ba46660b7b4a760ca84e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84b4ec2e2c936ed885f0b23186a9820e765674e7bc8b48bf4a6ab4fe21412543"
+        },
+        "nonvacuity": "For all n ≥ 2 and k ≥ 1 the choice m = k times 2^n with c = 2k, x = n − 1 and y = 1 supplies an admissible value. There are primes above every bound.",
+        "preparer": "site-publication-99e6978183154943bcab0d9b9b0acda267f706c1",
+        "reviewer": "site-review--FQgEJhjZZK_i9Nur6pYuZe2FbgIVnDIuk7SK-kqqk0",
+        "source_sha256": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c",
+        "target_digest": "cbba92e384e3ac72dbc454c7207e9d29b6fdf431e80095d2bc9cb39d91160251"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "99e6978183154943bcab0d9b9b0acda267f706c1",
         "sha256": "3ee0407d6061a587060cbaf70f5e1352b53c15cb670c36fdbe5e4e4c5080f18c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cbba92e384e3ac72dbc454c7207e9d29b6fdf431e80095d2bc9cb39d91160251"
     }
   }
